@@ -87,25 +87,26 @@ const Login = ({setSignedIn, signedInState, setOnline, onlineState}) => {
     useEffect(() => {
         //localStorage.removeItem('token');
         async function updateServerRequirement() {
-            const url = localStorage.getItem('serverApiUrl')
+            const url = localStorage.getItem('serverApiUrl');
+            setServerUrl(url);
             if (url) {
                 if (await offlineApi.hasDownloads()) {
                     setNeedsServer(false);
+                    return false;
                 } else {
                     const isOnline = await serverApi.getIsOnline();
                     setNeedsServer(!isOnline);
+                    return !isOnline;
                 }
             } else {
                 setNeedsServer(true);
+                return true;
             }
-            setServerUrl(url);
         }
         async function login() {
-            await updateServerRequirement();
+            const ns = await updateServerRequirement();
             const isOnline = await serverApi.getIsOnline();
-            console.log(isOnline);
-            console.log(needsServer);
-            if (!isOnline && needsServer) return;
+            if (!isOnline && ns) return;
             const isMobile = await nativeApi.getPlatform() == 'Capacitor';
             setOnline(isOnline);
             if (!isOnline) {
