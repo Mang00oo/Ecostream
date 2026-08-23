@@ -13,7 +13,7 @@ export function updateServerUrl() {
 
 let socket = null;
 let currentUserId = 'none';
-const isDemo = false;
+const isDemo = true;
 let isOnline = null;
 
 let latency = 0;
@@ -336,8 +336,8 @@ export function getApiUrl() {
 }
 export async function getIsOnline() {
     if (isDemo) {
-        isOnline = true;
-        return true;
+        isOnline = false;
+        return false;
     }
     if (isOnline != null) return isOnline;
     if (typeof navigator !== 'undefined' && navigator.onLine === false) {
