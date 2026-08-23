@@ -21,6 +21,7 @@ import * as nativeApi from './apis/native-api';
 import { FaSearch, FaUser } from "react-icons/fa";
 import { FaGear } from "react-icons/fa6";
 import { Toaster } from 'react-hot-toast';
+import Popup from 'reactjs-popup';
 
 // npm start to run frontend
 
@@ -37,7 +38,7 @@ function App() {
   const [centerContententData, setCenterContentData] = useState({});
   const [nowPlaying, setNowPlaying] = useState({});
   const [posInSong, setPosInSong] = useState(0);
-  const [isSignedIn, setIsSignedIn] = useState('false');
+  const [isSignedIn, setIsSignedIn] = useState('true');
   const [isOnline, setIsOnline] = useState(true);
   const [backgroundImage, setBackgroundImage] = useState('');
 
@@ -154,6 +155,16 @@ function App() {
             },
           }}
       />
+      <Popup
+        defaultOpen={true}
+      >
+        <h3> This is a demo. </h3>
+        <p>
+          This app is made to be connected to a server you host. This demo is missing features such as music downloads, smart shuffle, device control, profile switching, etc.
+          It is essentially running in offline mode.
+        </p>
+      </Popup>
+      
       <div style={nowPlaying?.artworkPath ? {'--background-image': `url('${backgroundImage}')`} : {}} className="background-image"></div>
       <header className="App-header">
         <title>Ecostream</title>
