@@ -9,6 +9,8 @@ import * as serverApi from "../apis/server-api";
 const Settings = ({ reverseCenterContent }) => {
     const [serverUrl, setServerUrl] = useState('');
     const [username, setUsername] = useState('');
+    const [password, setPassword] = useState('');
+
     useEffect(() => {
         setServerUrl(localStorage.getItem("serverApiUrl"));
         async function init() {
@@ -42,7 +44,20 @@ const Settings = ({ reverseCenterContent }) => {
                 <input type="text" value={username} onChange={(e)=>{setUsername(e.target.value)}}></input>
                 <button>Save</button>
             </form>
-            <button onClick={()=>{serverApi.deleteUser(); localStorage.removeItem('token');}} className="PlayButton2" style={{marginLeft: '50%', marginTop: '10px', transform: 'translate(-50%, 0)'}}> <FaTrash /> Delete User </button>
+            <form className="search-form" style={{marginTop: '20px'}} onSubmit={async (e) => {
+                e.preventDefault();
+                await toast.promise(serverApi.changePassword(password), {
+                    loading: 'Changing Password...',
+                    success: 'Password saved!',
+                    error: 'Failed to change password.'
+                });
+                localStorage.removeItem('token');
+                window.location.reload();
+            }}>
+                <input type="password" value={password} onChange={(e)=>{setPassword(e.target.value)}}></input>
+                <button>Save</button>
+            </form>
+            <button onClick={()=>{serverApi.deleteUser(); localStorage.removeItem('token'); window.location.reload();}} className="PlayButton2" style={{marginLeft: '50%', marginTop: '10px', transform: 'translate(-50%, 0)'}}> <FaTrash /> Delete User </button>
         </Panel>
     )
 }
