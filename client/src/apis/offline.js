@@ -58,19 +58,24 @@ async function downloadSong(song) {
 }
 
 export async function checkForUpdates() {
+    console.log('checking');
     try {
         const playlists = await Filesystem.readdir({
             path: 'playlists',
             directory: Directory.LibraryNoCloud
         });
         for (const playlist of playlists.files) {
-            const contents = JSON.parse(await Filesystem.readFile({
+            const data = await Filesystem.readFile({
                 path: playlist.uri,
                 encoding: Encoding.UTF8,
-            }));
-            const serverInfo = await serverApi.playlistData(contents._id)
-            if (serverInfo.__v > JSON.parse(contents.data).__v)
+            });
+            const contents = JSON.parse(data.data);
+            console.log(contents);
+            const serverInfo = await serverApi.playlistData(contents._id);
+            console.log(serverInfo);
+            if (serverInfo.__v > contents.__v)
             {
+                console.log('download');
                 downloadPlaylist(serverInfo._id);
             }
         }
@@ -81,11 +86,13 @@ export async function checkForUpdates() {
 }
 
 export async function downloadPlaylist(id) {
+    console.log('downloading playlist')
     const data = await serverApi.playlistData(id);
     const stringData = JSON.stringify(data);
     localStorage.setItem("dl_" + id, true);
     await downloadArtwork(data.artworkPath);
     for (const song of data.songs) {
+        console.log('downloading song');
         await downloadSong(song);
     }
     await Filesystem.writeFile({
