@@ -151,7 +151,7 @@ const Player = ({song, setSong, setPosInSong, setCenterContent, centerContent, i
             const response = await queueApi.nextSong();
         }
         const response2 = await queueApi.nextSongPreload();
-        if (response2.songPath && response2.songPath.endsWith('.mp3')) {
+        if (response2 && response2.songPath && response2.songPath.endsWith('.mp3')) {
             setNextSong(response2);
         } else {
             setNextSong({});

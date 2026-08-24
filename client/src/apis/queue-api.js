@@ -33,8 +33,33 @@ export function setQueueSource(id) {
 var queueInitialized = false;
 
 export async function ensureQueueInitialized() {
-    console.log('Ensuring queue');
     if (queueInitialized) return;
+    if (!localStorage.getItem('queue')) {
+        localStorage.setItem('queue', JSON.stringify([ // fake queue data
+            {
+                "_id": "69e010eb72f2002675b6cd7a",
+                "title": "Let It Happen",
+                "artist": "Tame Impala",
+                "duration": "7:48",
+                "mbid": "2b7f81e7-63e0-4afd-a270-89f003e47e67",
+                "songPath": "Let It Happen-Tame Impala.mp3",
+                "artworkPath": "Currents-Tame Impala.jpg",
+                "__v": 0
+            },
+            {
+                "_id": "69f143424f4de2b8d05f546f",
+                "title": "Messages from the Stars",
+                "artist": "The Rah Band",
+                "duration": "7:41",
+                "songPath": "Messages from the Stars-The Rah Band.mp3",
+                "artworkPath": "Past, Present & Future-The Rah Band.jpg",
+                "__v": 0
+            }
+        ]));
+    }
+    if (!localStorage.getItem('queuePos')) {
+        localStorage.setItem('queuePos', '0');
+    }
 
     const isOnline = await serverApi.getIsOnline();
     if (isOnline) {
@@ -47,8 +72,6 @@ export async function ensureQueueInitialized() {
         queuePos = Number(localStorage.getItem('queuePos') || 0);
         queueSource = localStorage.getItem('queueSource' || '');
         queuePos = Math.max(0, Math.min(queuePos, Math.max(queue.length - 1, 0)));
-        console.log(queue);
-        console.log(queuePos);
     }
 
     queueInitialized = true;
@@ -153,6 +176,8 @@ export async function getSong() {
     if (await serverApi.getIsOnline()) {
         return await serverApi.getNowPlaying();
     } else {
+        console.log(queuePos)
+        console.log(queue)
         return queue[queuePos];
     }
     

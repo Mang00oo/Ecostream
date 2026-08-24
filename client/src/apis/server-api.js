@@ -326,8 +326,7 @@ export async function getMediaUrl(path) {
     if (isOnline) {
         return SERVER_API_URL + 'media/' + path;
     } else {
-        const { getMediaUriFromPath } = await import('./offline');
-        return await getMediaUriFromPath(path);
+        return('/music/'+path);
     }
     
 }
@@ -378,8 +377,7 @@ export async function getImageUrl(image, setter) {
         if (isOnline) {
             setter(SERVER_API_URL + 'media/' + image);
         } else {
-            const { getMediaUriFromPath } = await import('./offline');
-            setter(await getMediaUriFromPath(image));
+            setter('/music/'+image);
         }
     }
 }

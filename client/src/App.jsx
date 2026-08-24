@@ -39,7 +39,7 @@ function App() {
   const [nowPlaying, setNowPlaying] = useState({});
   const [posInSong, setPosInSong] = useState(0);
   const [isSignedIn, setIsSignedIn] = useState('true');
-  const [isOnline, setIsOnline] = useState(true);
+  const [isOnline, setIsOnline] = useState(false);
   const [backgroundImage, setBackgroundImage] = useState('');
 
   const editPlaylistRef = useRef(null);
@@ -161,7 +161,7 @@ function App() {
         <h3> This is a demo. </h3>
         <p>
           This app is made to be connected to a server you host. This demo is missing features such as music downloads, smart shuffle, device control, profile switching, etc.
-          It is essentially running in offline mode.
+          It is essentially running in offline mode. If you want to experience the full functionality, please set up a server and download the full app.
         </p>
       </Popup>
       
