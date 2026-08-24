@@ -173,7 +173,7 @@ export async function addToQueue(song) {
         return response;
     } else {
         const modifiedQueue = queue;
-        modifiedQueue.splice(queuePos, 0, song);
+        modifiedQueue.splice(queuePos+1, 0, song);
         setQueue(modifiedQueue);
         return true;
     }

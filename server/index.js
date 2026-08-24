@@ -66,6 +66,7 @@ const io = new Server(httpServer, { cors: {
     methods: ["GET", "POST"]
 }});
 let userDevices = {}
+let userRateTimestamps = {};
 function updateDeviceList(userID) {
       let devices = []
       for (device of userDevices[userID]) {
@@ -92,10 +93,18 @@ io.on('connection', (socket) => {
       updateDeviceList(data.userID);
   });
   socket.on('togglePlay', (data) => {
-    socket.broadcast.emit('togglePlay', data);
+      socket.broadcast.emit('togglePlay', data);
   });
   socket.on('updateSong', (data) => {
-    socket.broadcast.emit('updateSong', data);
+      for (const [user, devices] of Object.entries(userDevices)) {
+            const index = devices.findIndex(obj => obj['socket'].id === socket.id);
+            if (index != -1) {
+                  if (userRateTimestamps[user] < Date.now()-100) {
+                        socket.broadcast.emit('updateSong', data);
+                  }
+                  userRateTimestamps[user] = Date.now();
+            };
+      }
   });
   socket.on('setDevicePlaying', (data) => {
       for (const [user, devices] of Object.entries(userDevices)) {
