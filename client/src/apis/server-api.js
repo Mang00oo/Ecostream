@@ -326,7 +326,7 @@ export async function getMediaUrl(path) {
     if (isOnline) {
         return SERVER_API_URL + 'media/' + path;
     } else {
-        return('/music/'+path);
+        return(process.env.PUBLIC_URL + '/music/'+path);
     }
     
 }
@@ -377,7 +377,7 @@ export async function getImageUrl(image, setter) {
         if (isOnline) {
             setter(SERVER_API_URL + 'media/' + image);
         } else {
-            setter('/music/'+image);
+            setter(process.env.PUBLIC_URL + '/music/'+image);
         }
     }
 }
