@@ -4,7 +4,7 @@ import * as serverApi from '../apis/server-api';
 import * as offlineApi from '../apis/offline';
 import { FaPlus } from "react-icons/fa6";
 import * as ListItemCreator from './list-items';
-import { gsap } from "gsap";
+import toast from 'react-hot-toast';
 
 const LibraryList = ({currentData, centerContent, setData, refreshTrigger, editRef, isOnline}) => {
     const [libraryItems, setLibraryItems] = useState([]);
@@ -14,9 +14,7 @@ const LibraryList = ({currentData, centerContent, setData, refreshTrigger, editR
         centerContent('playlist');
     }
     const createPlaylist = async() => {
-        if (editRef.current) {
-            editRef.current.showPopup();
-        }
+        toast.error('Not available in demo.')
     }
     const loadPlaylists = async () => {
         if (isOnline) {

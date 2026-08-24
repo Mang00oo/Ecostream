@@ -7,6 +7,7 @@ import { IoClose } from "react-icons/io5";
 import { HiMiniQueueList } from "react-icons/hi2";
 import { MdConnectedTv } from "react-icons/md";
 import { AiOutlineLoading } from "react-icons/ai";
+import toast from 'react-hot-toast';
 
 const NowPlaying = ({ song, isMobile, setCenterContent, onLibraryUpdated }) => {
       const [addState, setAddState] = useState('add');
@@ -62,7 +63,7 @@ const NowPlaying = ({ song, isMobile, setCenterContent, onLibraryUpdated }) => {
                   <motion.button className="PlayButton2" onClick={() => {setCenterContent('lyrics');}} whileHover={{ scale: 1.1 }}>
                         <FaMicrophone /> ‎ Lyrics
                   </motion.button>
-                  <motion.button className="PlayButton2" onClick={() => {setCenterContent('devices');}} whileHover={{ scale: 1.1 }}>
+                  <motion.button className="PlayButton2" onClick={() => {toast.error('Not available in demo.')}} whileHover={{ scale: 1.1 }}>
                         <MdConnectedTv /> ‎ Devices
                   </motion.button>
                   </>

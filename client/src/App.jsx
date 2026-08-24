@@ -20,7 +20,7 @@ import { KeepAwake } from '@capacitor-community/keep-awake';
 import * as nativeApi from './apis/native-api';
 import { FaSearch, FaUser } from "react-icons/fa";
 import { FaGear } from "react-icons/fa6";
-import { Toaster } from 'react-hot-toast';
+import toast, { Toaster } from 'react-hot-toast';
 import Popup from 'reactjs-popup';
 
 // npm start to run frontend
@@ -182,8 +182,8 @@ function App() {
               />
               <button><FaSearch /></button>
             </form>
-            <button className="PlayButton" onClick={()=>{changeCenterContent('settings')}} style={{marginRight: '10px'}}> <FaGear /> </button>
-            <button className="PlayButton" onClick={()=>{setIsSignedIn('loggedOut')}}> <FaUser /> </button>
+            <button className="PlayButton" onClick={()=>{toast.error('Not available in demo.')}} style={{marginRight: '10px'}}> <FaGear /> </button>
+            <button className="PlayButton" onClick={()=>{toast.error('Not available in demo.')}}> <FaUser /> </button>
           </div>
         }
         {isMobile && 

@@ -33,8 +33,10 @@ export function setQueueSource(id) {
 var queueInitialized = false;
 
 export async function ensureQueueInitialized() {
+    localStorage.removeItem('queue');
+    localStorage.removeItem('queuePos');
     if (queueInitialized) return;
-    if (!localStorage.getItem('queue')) {
+    if (!localStorage.getItem('queue') || localStorage.getItem('queue').length == 0) {
         localStorage.setItem('queue', JSON.stringify([ // fake queue data
             {
                 "_id": "69e010eb72f2002675b6cd7a",

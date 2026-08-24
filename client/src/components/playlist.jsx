@@ -10,6 +10,7 @@ import { MdEdit } from "react-icons/md";
 import { HiMiniSparkles } from "react-icons/hi2";
 import { IoClose } from "react-icons/io5";
 import * as ListItemCreator from './list-items';
+import toast from 'react-hot-toast';
 
 const Playlist = ({data, playCallback, setCenterContent, editRef}) => {
     const [songs, setSongs] = useState({});
@@ -54,15 +55,10 @@ const Playlist = ({data, playCallback, setCenterContent, editRef}) => {
         }
     }
     function editDetails() {
-        if (editRef.current) {
-            editRef.current.showPopup(data);
-        }
+        toast.error('Not available in demo.')
     }
     function deletePlaylist() {
-        if (editRef.current) {
-            editRef.current.deletePlaylist(data._id);
-            setCenterContent('none');
-        }
+        toast.error('Not available in demo.')
     }
     async function downloadPlaylist() {
         if (downloadState === 'no') {

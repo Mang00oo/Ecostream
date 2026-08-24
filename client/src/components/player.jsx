@@ -13,6 +13,7 @@ import { MdConnectedTv } from "react-icons/md";
 import { AutoTextSize } from 'auto-text-size';
 import { AudioHeadless } from "audiotoolheadless";
 import { motion, useAnimate } from "motion/react";
+import toast from 'react-hot-toast';
 
 const Player = ({song, setSong, setPosInSong, setCenterContent, centerContent, isMobile}) => {
     const [isPlaying, setIsPlaying] = useState(false);
@@ -387,7 +388,7 @@ const Player = ({song, setSong, setPosInSong, setCenterContent, centerContent, i
                     <motion.button className="PlayButton" onClick={() => {setCenterContent('lyrics');}} whileHover={{ scale: 1.1 }}>
                         <FaMicrophone />
                     </motion.button>
-                    <motion.button className="PlayButton" onClick={() => {setCenterContent('devices');}} whileHover={{ scale: 1.1 }}>
+                    <motion.button className="PlayButton" onClick={() => {toast.error('Not available in demo.')}} whileHover={{ scale: 1.1 }}>
                         <MdConnectedTv />
                     </motion.button>
                 </div>

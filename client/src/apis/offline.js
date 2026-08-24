@@ -221,15 +221,33 @@ export async function getLibrary() {
     }
 }
 export async function getPlaylistData(id) {
-    try {
-        const contents = await Filesystem.readFile({
-            path: 'playlists/'+id+'.txt',
-            directory: Directory.LibraryNoCloud,
-            encoding: Encoding.UTF8,
-        });
-        return JSON.parse(contents.data);
-    } catch {
-        return;
+    return {
+        "_id": "69e010d272f2002675b6cd75",
+        "name": "My Playlist",
+        "songs": [
+            {
+                "_id": "69e010eb72f2002675b6cd7a",
+                "title": "Let It Happen",
+                "artist": "Tame Impala",
+                "duration": "7:48",
+                "mbid": "2b7f81e7-63e0-4afd-a270-89f003e47e67",
+                "songPath": "Let It Happen-Tame Impala.mp3",
+                "artworkPath": "Currents-Tame Impala.jpg",
+                "__v": 0
+            },
+            {
+                "_id": "69f143424f4de2b8d05f546f",
+                "title": "Messages from the Stars",
+                "artist": "The Rah Band",
+                "duration": "7:41",
+                "songPath": "Messages from the Stars-The Rah Band.mp3",
+                "artworkPath": "Past, Present & Future-The Rah Band.jpg",
+                "__v": 0
+            }
+        ],
+        "artworkPath": "Currents-Tame Impala.jpg",
+        "__v": 130,
+        "shuffle": "Shuffle"
     }
 }
 export async function initializeOfflineUpdates() {
