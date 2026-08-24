@@ -1,7 +1,6 @@
 /music
 server/node_modules/
 client/node_modules/
-client/build/
 apps/desktop/node_modules/
 apps/desktop/out/
 server/credentials.env
