@@ -50,6 +50,17 @@ export function subscribeToPlayEvent(callback) {
         });
     }
 }
+export function getElectronPlatform() {
+    if (electronAPI) {
+        console.log(electronAPI.getPlatform());
+        return electronAPI.getPlatform();
+    }
+}
+export function controlWindow(operation) {
+    if (electronAPI) {
+        electronAPI.sendMessage({func: operation});
+    }
+}
 export function updateTouchbar(isPlaying) {
     if (electronAPI) {
         electronAPI.sendMessage({func: 'updatePlayback', isPlaying: isPlaying});

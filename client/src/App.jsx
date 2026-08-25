@@ -19,8 +19,9 @@ import EditPlaylistPopup from './components/edit-playlist-popup';
 import { KeepAwake } from '@capacitor-community/keep-awake';
 import * as nativeApi from './apis/native-api';
 import { FaSearch, FaUser } from "react-icons/fa";
-import { FaGear } from "react-icons/fa6";
+import { FaGear, FaMinus, FaRegSquare } from "react-icons/fa6";
 import { Toaster } from 'react-hot-toast';
+import { IoClose } from 'react-icons/io5';
 
 // npm start to run frontend
 
@@ -162,6 +163,12 @@ function App() {
         <EditPlaylistPopup ref={editPlaylistRef} libraryReload={() => setLibraryReload((prev) => prev + 1)}/>
         {(!isMobile || centerContent=='search') &&
           <div className="top-bar" style={{marginTop: isMobile? '20px' : '5px'}}>
+            {nativeApi.getElectronPlatform() !== 'darwin' &&
+            <>
+              <button className="PlayButton" onClick={()=>{changeCenterContent('settings')}} style={{marginRight: '10px'}}> <FaGear /> </button>
+              <button className="PlayButton" onClick={()=>{setIsSignedIn('loggedOut')}}> <FaUser /> </button>  
+            </>
+            }
             <form className="search-form" onSubmit={(e) => { e.preventDefault(); search(); }}>
               <input
                 type="text"
@@ -171,8 +178,19 @@ function App() {
               />
               <button><FaSearch /></button>
             </form>
-            <button className="PlayButton" onClick={()=>{changeCenterContent('settings')}} style={{marginRight: '10px'}}> <FaGear /> </button>
-            <button className="PlayButton" onClick={()=>{setIsSignedIn('loggedOut')}}> <FaUser /> </button>
+            {nativeApi.getElectronPlatform() === 'darwin' &&
+            <>
+              <button className="PlayButton" onClick={()=>{changeCenterContent('settings')}} style={{marginRight: '10px'}}> <FaGear /> </button>
+              <button className="PlayButton" onClick={()=>{setIsSignedIn('loggedOut')}}> <FaUser /> </button>  
+            </>
+            }
+            {nativeApi.getElectronPlatform() !== 'darwin' &&
+            <>
+              <button className="PlayButton" onClick={()=>{nativeApi.controlWindow('windowMax')}} style={{marginRight: '10px'}}> <FaRegSquare /> </button>
+              <button className="PlayButton" onClick={()=>{nativeApi.controlWindow('windowMin')}} style={{marginRight: '10px'}}> <FaMinus /> </button>
+              <button className="PlayButton" onClick={()=>{nativeApi.controlWindow('windowClose')}}> <IoClose /> </button>
+            </>
+            }
           </div>
         }
         {isMobile && 

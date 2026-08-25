@@ -30,6 +30,7 @@ const createWindow = () => {
     titleBarStyle: 'hiddenInset',
     trafficLightPosition: { x: 20, y: 25 },
     titleBarOverlay: true,
+    icon: path.join(process.resourcesPath, 'assets', 'icon.ico'),
     
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'), // Link your preload script
@@ -43,6 +44,20 @@ const createWindow = () => {
     if (data.func === 'updatePlayback') {
       isPlaying = data.isPlaying;
       play.label = isPlaying? 'Pause' : 'Play'
+    }
+    if (data.func === 'windowMax') {
+      if (mainWindow.isMaximized()) {
+        mainWindow.unmaximize();
+      } else {
+        mainWindow.maximize();
+      }
+      
+    }
+    if (data.func === 'windowMin') {
+      mainWindow.minimize();
+    }
+    if (data.func === 'windowClose') {
+      app.quit();
     }
   });
 
