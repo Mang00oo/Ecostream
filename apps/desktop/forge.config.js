@@ -3,7 +3,11 @@ const path = require('path');
 module.exports = {
   packagerConfig: {
     asar: true, // Packages your app code into an archive for security and speed
-    icon: path.join(__dirname, '..', '..', '/assets/icon')
+    icon: path.join(__dirname, '..', '..', '/assets/icon'),
+    extraResource: [
+      path.join(__dirname, '..', '..', '/assets'),
+      path.join(__dirname, '..', '..', '/client/build'),
+    ]
   },
   rebuildConfig: {},
   makers: [
@@ -21,8 +25,7 @@ module.exports = {
         name: 'Ecosteam',
         authors: 'Mang0o',
         description: 'Ecostream',
-        iconUrl: 'https://github.com/Mang00oo/Ecostream/blob/main/assets/icon.ico',
-        setupIcon: path.join(__dirname, '..', '..', '/assets/icon.ico'),
+        iconUrl: 'https://github.com/Mang00oo/Ecostream/blob/raw/assets/icon.ico',
       }
     }
   ],
