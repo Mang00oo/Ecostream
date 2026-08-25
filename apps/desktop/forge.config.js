@@ -18,8 +18,11 @@ module.exports = {
     {
       name: '@electron-forge/maker-squirrel',
       config: {
+        name: 'Ecosteam',
         authors: 'Mang0o',
-        description: 'Ecostream'
+        description: 'Ecostream',
+        iconUrl: 'https://github.com/Mang00oo/Ecostream/blob/main/assets/icon.ico',
+        setupIcon: path.join(__dirname, '..', '..', '/assets/icon.ico'),
       }
     }
   ],
