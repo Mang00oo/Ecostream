@@ -15,5 +15,12 @@ module.exports = {
         }
       }
     },
+    {
+      name: '@electron-forge/maker-squirrel',
+      config: {
+        authors: 'Mang0o',
+        description: 'Ecostream'
+      }
+    }
   ],
 };
