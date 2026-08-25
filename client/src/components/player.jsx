@@ -143,7 +143,7 @@ const Player = ({song, setSong, setPosInSong, setCenterContent, centerContent, i
             source: await serverApi.getMediaUrl(songToPlay.songPath),
             artwork: null,
         });
-        await playerRef.current.play();
+        await togglePlayback(true);
 
         updateMetadata(songToPlay);
         setIsPlaying(true);
@@ -173,7 +173,7 @@ const Player = ({song, setSong, setPosInSong, setCenterContent, centerContent, i
             source: await serverApi.getMediaUrl(response.songPath),
             artwork: null,
         });
-        await playerRef.current.play();
+        await togglePlayback(true);
 
         updateMetadata(response);
         setIsPlaying(true);
@@ -305,7 +305,7 @@ const Player = ({song, setSong, setPosInSong, setCenterContent, centerContent, i
         //updateMetadata(song);
     }, [])
     return(
-        <div className="audio-player" onClick={()=>{if(isMobile) setCenterContent('none')}} style={{bottom: isMobile?"60px":"10px"}}>
+        <div className="audio-player" style={{bottom: isMobile?"60px":"10px"}}>
             <img src={image} style={{position:'absolute', height:'0px'}}></img>
             {!(isMobile && centerContent==='none') &&
                 <motion.div 
@@ -314,6 +314,7 @@ const Player = ({song, setSong, setPosInSong, setCenterContent, centerContent, i
                     drag={isMobile? 'x' : null}
                     whileDrag={{scale: 0.7, opacity: 0.8}}
                     dragSnapToOrigin
+                    onClick={()=>{setCenterContent('none')}}
                     onDragEnd={async (event, info)=>{
                         if (info.offset.x > 80) {
                             await animate(scope.current, {x: 500}, {duration: 0.1});
