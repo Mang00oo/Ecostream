@@ -186,8 +186,8 @@ function App() {
             }
             {nativeApi.getElectronPlatform() !== 'darwin' &&
             <>
-              <button className="PlayButton" onClick={()=>{nativeApi.controlWindow('windowMax')}} style={{marginRight: '10px'}}> <FaRegSquare /> </button>
               <button className="PlayButton" onClick={()=>{nativeApi.controlWindow('windowMin')}} style={{marginRight: '10px'}}> <FaMinus /> </button>
+              <button className="PlayButton" onClick={()=>{nativeApi.controlWindow('windowMax')}} style={{marginRight: '10px'}}> <FaRegSquare /> </button>
               <button className="PlayButton" onClick={()=>{nativeApi.controlWindow('windowClose')}}> <IoClose /> </button>
             </>
             }
