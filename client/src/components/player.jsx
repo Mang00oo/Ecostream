@@ -311,7 +311,7 @@ const Player = ({song, setSong, setPosInSong, setCenterContent, centerContent, i
             {!(isMobile && centerContent==='none') &&
                 <motion.div 
                     className="player-details"
-                    style={{width: isMobile? '85%' : '40%'}}
+                    style={{width: isMobile? '85%' : '30%'}}
                     drag={isMobile? 'x' : null}
                     whileDrag={{scale: 0.7, opacity: 0.8}}
                     dragSnapToOrigin

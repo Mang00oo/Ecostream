@@ -1,7 +1,7 @@
 {
   "files": {
     "main.css": "/ecostream-demo/static/css/main.638a35c2.css",
-    "main.js": "/ecostream-demo/static/js/main.c2dd04aa.js",
+    "main.js": "/ecostream-demo/static/js/main.b0b90ee3.js",
     "static/js/402.d772c988.chunk.js": "/ecostream-demo/static/js/402.d772c988.chunk.js",
     "static/js/950.d243ccfc.chunk.js": "/ecostream-demo/static/js/950.d243ccfc.chunk.js",
     "static/js/44.ef01080a.chunk.js": "/ecostream-demo/static/js/44.ef01080a.chunk.js",
@@ -13,7 +13,7 @@
     "static/js/453.af205ec6.chunk.js": "/ecostream-demo/static/js/453.af205ec6.chunk.js",
     "index.html": "/ecostream-demo/index.html",
     "main.638a35c2.css.map": "/ecostream-demo/static/css/main.638a35c2.css.map",
-    "main.c2dd04aa.js.map": "/ecostream-demo/static/js/main.c2dd04aa.js.map",
+    "main.b0b90ee3.js.map": "/ecostream-demo/static/js/main.b0b90ee3.js.map",
     "402.d772c988.chunk.js.map": "/ecostream-demo/static/js/402.d772c988.chunk.js.map",
     "950.d243ccfc.chunk.js.map": "/ecostream-demo/static/js/950.d243ccfc.chunk.js.map",
     "44.ef01080a.chunk.js.map": "/ecostream-demo/static/js/44.ef01080a.chunk.js.map",
@@ -26,6 +26,6 @@
   },
   "entrypoints": [
     "static/css/main.638a35c2.css",
-    "static/js/main.c2dd04aa.js"
+    "static/js/main.b0b90ee3.js"
   ]
 }

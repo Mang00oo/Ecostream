@@ -181,18 +181,26 @@ export async function getLibrary() {
                 "title": "Let It Happen",
                 "artist": "Tame Impala",
                 "duration": "7:48",
-                "mbid": "2b7f81e7-63e0-4afd-a270-89f003e47e67",
                 "songPath": "Let It Happen-Tame Impala.mp3",
                 "artworkPath": "Currents-Tame Impala.jpg",
                 "__v": 0
             },
             {
-                "_id": "69f143424f4de2b8d05f546f",
-                "title": "Messages from the Stars",
-                "artist": "The Rah Band",
-                "duration": "7:41",
-                "songPath": "Messages from the Stars-The Rah Band.mp3",
-                "artworkPath": "Past, Present & Future-The Rah Band.jpg",
+                "_id": "69f3e00fd20cbfb9eb8449c4",
+                "title": "Lady - Hear me tonight",
+                "artist": "Modjo",
+                "duration": "5:08",
+                "songPath": "Lady - Hear me tonight-Modjo.mp3",
+                "artworkPath": "Modjo-Modjo.jpg",
+                "__v": 0
+            },
+            {
+                "_id": "6a02a8e6b24a2a482997e6f7",
+                "title": "Chamber of Reflection",
+                "artist": "Mac DeMarco",
+                "duration": "3:52",
+                "songPath": "Chamber of Reflection-Mac DeMarco.mp3",
+                "artworkPath": "Salad Days-Mac DeMarco.jpg",
                 "__v": 0
             }
         ],
@@ -230,18 +238,26 @@ export async function getPlaylistData(id) {
                 "title": "Let It Happen",
                 "artist": "Tame Impala",
                 "duration": "7:48",
-                "mbid": "2b7f81e7-63e0-4afd-a270-89f003e47e67",
                 "songPath": "Let It Happen-Tame Impala.mp3",
                 "artworkPath": "Currents-Tame Impala.jpg",
                 "__v": 0
             },
             {
-                "_id": "69f143424f4de2b8d05f546f",
-                "title": "Messages from the Stars",
-                "artist": "The Rah Band",
-                "duration": "7:41",
-                "songPath": "Messages from the Stars-The Rah Band.mp3",
-                "artworkPath": "Past, Present & Future-The Rah Band.jpg",
+                "_id": "69f3e00fd20cbfb9eb8449c4",
+                "title": "Lady - Hear me tonight",
+                "artist": "Modjo",
+                "duration": "5:08",
+                "songPath": "Lady - Hear me tonight-Modjo.mp3",
+                "artworkPath": "Modjo-Modjo.jpg",
+                "__v": 0
+            },
+            {
+                "_id": "6a02a8e6b24a2a482997e6f7",
+                "title": "Chamber of Reflection",
+                "artist": "Mac DeMarco",
+                "duration": "3:52",
+                "songPath": "Chamber of Reflection-Mac DeMarco.mp3",
+                "artworkPath": "Salad Days-Mac DeMarco.jpg",
                 "__v": 0
             }
         ],
