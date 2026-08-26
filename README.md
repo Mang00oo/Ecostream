@@ -4,6 +4,7 @@
 > A self-hosted Spotify alternative with all the cool features like cross-device control and smart shuffle in one fresh, clean interface.
 
 ![Desktop App](assets/DesktopApp.png)
+![Mobile App](assets/MobileApp.png)
 
 ### Features
 - Cross-platform: desktop, Android, and web apps
