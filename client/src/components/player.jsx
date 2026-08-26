@@ -283,9 +283,9 @@ const Player = ({song, setSong, setPosInSong, setCenterContent, centerContent, i
         });
         serverApi.subscribeToDevicePlaybackEvent((state)=>{
             if (state) {
-                player.unmute();
+                player.setVolume(100);
             } else {
-                player.mute();
+                player.setVolume(0);
             }
         });
         serverApi.subscribeToUpdateSongEvent(async (song) => {

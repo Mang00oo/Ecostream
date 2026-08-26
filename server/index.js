@@ -66,7 +66,8 @@ const io = new Server(httpServer, { cors: {
     methods: ["GET", "POST"]
 }});
 let userDevices = {}
-let userRateTimestamps = {};
+const userRateTimestamps = {};
+const socketRateTimestamps = {};
 function updateDeviceList(userID) {
       let devices = []
       for (device of userDevices[userID]) {
@@ -99,10 +100,10 @@ io.on('connection', (socket) => {
       for (const [user, devices] of Object.entries(userDevices)) {
             const index = devices.findIndex(obj => obj['socket'].id === socket.id);
             if (index != -1) {
-                  if (userRateTimestamps[user] < Date.now()-100) {
+                  if ((socketRateTimestamps[user] || 0) < Date.now() - 300) {
                         socket.broadcast.emit('updateSong', data);
+                        socketRateTimestamps[user] = Date.now();
                   }
-                  userRateTimestamps[user] = Date.now();
             };
       }
   });
@@ -273,12 +274,19 @@ app.get('/api/add_to_queue', async (req, res) => {
 app.get('/api/control_queue', async (req, res) => {
       const action = req.query.action; // 'next', 'prev', or 'play'
       const song = req.query.songId; // for 'play' action
+      const userID = await getCurrentUser(req);
       let _song;
-      const user = await User.findById(await getCurrentUser(req)).populate('queue').exec();
+      const user = await User.findById(userID).populate('queue').exec();
       if (!user) {
             res.status(404).send('User not found');
             return;
       }
+      const now = Date.now();
+      if ((userRateTimestamps[userID] || 0) > now - 300) {
+            res.status(429).send(null);
+            return;
+      }
+      userRateTimestamps[userID] = now;
       if (action === 'next') {
             if (user.posInQueue + 2 < user.queue.length && !user.queue[user.posInQueue + 2].songPath.endsWith('.mp3')) {
                   let songToDownload = user.queue[user.posInQueue + 2]
