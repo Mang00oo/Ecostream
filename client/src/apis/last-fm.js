@@ -3,7 +3,7 @@ import axios from 'axios';
 const apiKey = '5b2cd6941325c489a8bcf9477a574eaf';
 
 export async function searchLastFM(query, signal) {
-  const url = `http://ws.audioscrobbler.com/2.0/?method=track.search&track=${encodeURIComponent(query)}&api_key=${apiKey}&format=json`;
+  const url = `https://ws.audioscrobbler.com/2.0/?method=track.search&track=${encodeURIComponent(query)}&api_key=${apiKey}&format=json`;
 
   try {
     const response = await axios.get(url, {
@@ -22,7 +22,7 @@ export async function searchLastFM(query, signal) {
   }
 }
 export async function getTrackInfo(trackName, artistName, signal) {
-  const url = `http://ws.audioscrobbler.com/2.0/?method=track.getinfo&track=${encodeURIComponent(trackName)}&artist=${encodeURIComponent(artistName)}&api_key=${apiKey}&format=json`;
+  const url = `https://ws.audioscrobbler.com/2.0/?method=track.getinfo&track=${encodeURIComponent(trackName)}&artist=${encodeURIComponent(artistName)}&api_key=${apiKey}&format=json`;
 
   try {
     const response = await axios.get(url, {
