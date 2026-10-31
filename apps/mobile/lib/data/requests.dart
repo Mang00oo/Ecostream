@@ -10,8 +10,9 @@ Dio getDio() {
 }
 
 void configureDio() async {
-  String baseUrl = await storage.read(key: "url") ?? "none";
+  String baseUrl = await storage.read(key: "url") ?? "http://100.90.153.39:8080/";
   if (baseUrl == "none") return;
+  print("Initialized dio with url: $baseUrl");
   dio.options.baseUrl = baseUrl;
   dio.options.headers = {"Authorization": "Bearer ${await storage.read(key: "token")}"};
 }

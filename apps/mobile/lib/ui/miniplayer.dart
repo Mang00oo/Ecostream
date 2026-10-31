@@ -3,6 +3,8 @@ import 'fullscreenplayer.dart';
 import 'seekbar.dart';
 import 'dart:ui';
 
+import '../data/auth.dart';
+
 class MiniPlayer extends StatefulWidget {
   const MiniPlayer({super.key});
   @override

@@ -5,10 +5,13 @@ import 'ui/miniplayer.dart';
 import 'ui/topbar.dart';
 import 'dart:ui';
 
+import 'data/requests.dart';
+
 import 'ui/library.dart';
 
 void main() {
   runApp(const MainApp());
+  configureDio();
 }
 
 class MainApp extends StatefulWidget {

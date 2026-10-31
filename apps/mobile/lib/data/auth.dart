@@ -39,7 +39,7 @@ Future<bool> masterLogin(String password) async {
     Response response = await dio.post(
       '/auth/master',
       data: {
-        "password": password,
+        'password': password,
       },
     );
     if (response.data['success'] ?? false) {
@@ -59,7 +59,7 @@ Future<bool> userLogin(String userID, String password) async {
       '/auth/login',
       data: {
         'user': userID,
-        "password": password,
+        'password': password,
       },
     );
     if (response.data['success'] ?? false) {
